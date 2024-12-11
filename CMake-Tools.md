@@ -122,5 +122,6 @@ In the status bar, you can find various short cuts for selecting a variant, sele
 
 <img width="1512" alt="status_bar" src="https://github.com/user-attachments/assets/cbd177c5-be5d-42b5-b4ee-c606a97e6994" />
 
+Now that we can build, run and test our project, we will show in the next section how to use a language server.
 
 
