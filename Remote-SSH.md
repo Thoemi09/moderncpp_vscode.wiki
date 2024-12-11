@@ -1,11 +1,11 @@
-The **Remote-SSH** lets us use a remote machine as our development environment while running VS Code locally.
-The source code is located on the remote machine in this case.
+The **Remote-SSH** extension lets us use a remote machine as our development environment while running VS Code locally.
+The source code is located on the remote machine.
 
 # Preliminary setup
 
 We are assuming the following tasks have been done beforehand:
 
-- The remote host that we want to connect to is defined in the local configuration file `~/.ssh/config`.
+- The remote host that we want to connect to is defined in the local SSH configuration file `~/.ssh/config`.
 - The toy repository has been cloned and set up on the remote machine as described in [Basic VS Code setup](https://github.com/Thoemi09/moderncpp_vscode/wiki/Basic-VS-Code-setup).
 
 # Install the extension
@@ -21,7 +21,7 @@ To install/enable the extension, follow the same steps as in the previous sectio
 To establish a connection to the remote machine,
 
 - Run `>Remote-SSH: Connect to Host...`
-- Select your host from the pop up window
+- Select your host from the pop up window (`workstation` in our case)
 
 <img width="1623" alt="remote_connect" src="https://github.com/user-attachments/assets/9eec6a98-c49f-4754-8513-13b965d2dc25" />
 
@@ -35,22 +35,26 @@ In our case it shows `SSH: workstation` since `workstation` is the name of our r
 
 Just like we did in the previous sections, we can install extensions on the remote machine.
 
-- Go to `Extensions` in activity bar
+- Go to `Extensions` in the activity bar
 
 VS Code shows you all the extensions which are installed locally and on the remote machine.
 It will also disable certain local extensions if they cannot be used on the remote machine.
-To install an extension remotely, simply click on the greyed out local extension and click `Install in SSH: workstation`:
+
+To install an extension remotely, simply select a greyed out local extension and click `Install in SSH: workstation`:
 
 <img width="1627" alt="remote_install_ext" src="https://github.com/user-attachments/assets/a7c28324-f356-4977-b924-d3a71dc7b230" />
 
 ## Settings on the remote machine
 
-To modify the VS Code user settings on the remote machine,
+To modify VS Code user settings on the remote machine,
 
 - Run `>Preferences: Open Remote Settings (JSON) (SSH: workstation)`
 
 You can simply copy the contents of your local user settings to the remote file.
-Just be careful to adjust all paths in case they don't make sense for the remote machine.
+
+> **Note**: Be careful to adjust all paths in case they don't make sense for the remote machine. Settings for extensions which are not installed remotely will simply be greyed out and ignored.
+
+
 
 
 
