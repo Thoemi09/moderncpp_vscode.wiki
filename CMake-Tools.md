@@ -42,7 +42,9 @@ For more information on kits see [CMake Tools docs](https://github.com/microsoft
 
 # Get started
 
-To get started with **CMake Tools**,
+## Setting the source directory
+
+To get started with **CMake Tools**, we have to tell it where the source directory is:
 
 - Run `>CMake: Configure`. This should either
   - ask you to choose a kit and then ask for a source directory or
@@ -55,6 +57,8 @@ Here we can put project specific VS Code settings.
 There you should find a `settings.json` file, with the following content:
 
 <img width="1623" alt="workspace_cmake_tools_settings" src="https://github.com/user-attachments/assets/52ac885e-ffd0-4b34-9c34-08daa3314fc9" />
+
+## Scan and edit kits
 
 If you haven't selected any kit yet, we can now let **CMake Tools** scan for possible kits on our machine or add kits manually.
 In order to do this,
@@ -69,9 +73,11 @@ This should open the file `cmake-tools-kits.json` and display all the kits that 
 As you can see, a kit has a name and defines a set of compilers.
 In addition, it can also set environment variable, specify a toolchain file or run a script.
 
-If your file is missing a kit, you can also add it manually.
+If your file is missing a kit, you can add it manually.
 
-Once you are satisfied with the kits, lets try to build the library:
+## Select a kit + variant and configure
+
+Once you are satisfied with the available kits, you can select a kit and a variant:
 
 - Run `>CMake: Select a Kit` and choose the kit you like
 - Run `>CMake: Select a Variant` and choose the build type you like
@@ -80,10 +86,14 @@ This should run CMake and configure your project. It also creates the build dire
 
 <img width="1623" alt="cmake_tools_configure" src="https://github.com/user-attachments/assets/f6783940-0930-4726-9cce-d3e15ccd2699" />
 
+## Build
+
+To build the library, unit tests and examples, simply
+
 - Run `>CMake: Build`
 
 On macOS with homebrew's _llvm_ (v19.1.2), this gives an error on the author's machine because by default it links to the standard library provided by Apple.
-To fix this, we will tell _clang++_ to link to its own `libc++`, by updating the project specific settings to
+To fix this, we can tell _clang++_ to link to llvm's `libc++` instead by updating the project specific settings to
 ```JSON
 {
     "cmake.sourceDirectory": "/Users/thahn/test/moderncpp_vscode/moderncpp_vscode.src",
@@ -92,6 +102,13 @@ To fix this, we will tell _clang++_ to link to its own `libc++`, by updating the
     }
 }
 ```
+
+Then we clean the cache, reconfigure and make a clean rebuild:
+
+- Run `>CMake: Delete Cache and Reconfigure`
+- Run `>CMake: Clean Rebuild`
+
+Now the build should succeed.
 
 > **Note**: Instead of changing the workspace settings, we could also change the kit in `cmake-tools-kits.json`. For example,
 > ```JSON
@@ -109,10 +126,7 @@ To fix this, we will tell _clang++_ to link to its own `libc++`, by updating the
 > ```
 > This makes sense, if we always want _Clang 19_ to link to `libc++`.
 
-Then we clean the cache, reconfigure and make a clean rebuild:
-
-- Run `>CMake: Delete Cache and Reconfigure`
-- Run `>CMake: Clean Rebuild`
+## Run tests and examples
 
 To check if everything worked as planned, go to the terminal, _cd_ into the build directory and run `./ctest`:
 
@@ -121,7 +135,3 @@ To check if everything worked as planned, go to the terminal, _cd_ into the buil
 In the status bar, you can find various short cuts for selecting a variant, selecting a kit, building the project, running the tests, running specific executables, etc.
 
 <img width="1512" alt="status_bar" src="https://github.com/user-attachments/assets/cbd177c5-be5d-42b5-b4ee-c606a97e6994" />
-
-Now that we can build, run and test our project, we will show in the next section how to use a language server.
-
-
