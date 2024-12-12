@@ -57,7 +57,7 @@ You can simply copy the contents of your local user settings to the remote file.
 To open a folder on the remote machine,
 
 - Run `>File: Open Folder...`
-- Select the workspace folder `moderncpp_vscode`
+- Select the remote workspace folder `moderncpp_vscode`
 
 <img width="1624" alt="remote_open_folder" src="https://github.com/user-attachments/assets/7c998b50-6eed-4ea7-aebf-0dc6b61d16d4" />
 
@@ -123,4 +123,4 @@ We can also check that the language server works as expected by opening the `./s
 
 If you don't need any specific environment setup for your executable, you can simply follow the steps in the [CodeLLDB](https://github.com/Thoemi09/moderncpp_vscode/wiki/CodeLLDB) section.
 
-If your executable depends on certain environment modules to be loaded beforehand, it might be easier to debug from the command line or use [Dev Containers](https://github.com/Thoemi09/moderncpp_vscode/wiki/Dev-Containers) explained in the next section.
+If your executable depends on certain environment modules to be loaded beforehand, it might be easier to debug from the command line or use [Dev Containers](https://github.com/Thoemi09/moderncpp_vscode/wiki/Dev-Containers) as explained in the next section.
