@@ -75,7 +75,7 @@ This will bring you to the source code line, where `nda::matrix` is defined:
 
 <img width="1623" alt="clangd_go_to_def" src="https://github.com/user-attachments/assets/c4a55588-9b16-4027-aa94-9eaf5c322b13" />
 
-As you can see, **clangd** is even aware of the content o external libraries as long as they are properly linked and included in the project (in this case, we simply used `target_link_libraries` in the `./src/CMakeLists.txt` file).
+As you can see, **clangd** is even aware of the content of external libraries as long as they are properly linked and included in the project (in this case, we simply used `target_link_libraries` in the `./src/CMakeLists.txt` file).
 
 ## Rename Symbol
 
@@ -105,8 +105,8 @@ You can either manually type the correct function call or apply the suggested `Q
 
 ## clang-format
 
-**clangd** uses the _clang-format_ engine to format a file or a selection according to some specified rules.
-The rules are specified in the `./.clang-format` in the source directory.
+**clangd** uses the _clang-format_ engine to format a file or a selection according to some rules.
+The rules are specified in the `./.clang-format` file in the source directory.
 
 To format a file, simply right click anywhere in the file and select _Format Document_. For example
 
