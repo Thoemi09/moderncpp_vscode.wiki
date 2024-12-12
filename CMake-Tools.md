@@ -17,7 +17,7 @@ To scroll through them, you can
 - Go to the `Extensions` menu
 - Go to `CMake Tools`
 
-You can also copy the settings from the section `// cmake settings` in the [user_settings.json](https://github.com/Thoemi09/moderncpp_vscode/blob/main/vscode/user_settings.json) file to your own user settings.
+You can also copy simply copy the section `// cmake settings` from the [user_settings.json](https://github.com/Thoemi09/moderncpp_vscode/blob/main/vscode/user_settings.json) file to your own user settings.
 Remember to adjust any paths for your specific machine.
 
 <img width="1623" alt="cmake_tools_settings" src="https://github.com/user-attachments/assets/816ffb76-2634-40f7-b2c7-11751897bfce" />
@@ -26,12 +26,12 @@ Let us take a closer look at the most useful ones:
 
 - `"cmake.buildDirectory": "${workspaceFolder}/build.${buildKitVendor}-${buildKitVersion}-${buildType}"`: Specifies the build directory. 
 In our case, it will be created in the workspace folder `moderncpp_vscode`.
-- `"cmake.copyCompileCommands": "${sourceDirectory}/compile_commands.json"`: By default, **CMake Tools** generate a compilation database
+- `"cmake.copyCompileCommands": "${sourceDirectory}/compile_commands.json"`: By default, **CMake Tools** generates a compilation database
 `compile_commands.json` in the build directory. With this setting, a copy will be placed in the source directory as well (important for
 **clangd** in the next section).
 - `"cmake.installPrefix": "${workspaceFolder}/build.${buildKitVendor}-${buildKitVersion}-${buildType}/install"`: Specifies a default install directory.
 
-The other settings are less important. You can either remove them for now or keep them.
+The other settings are less important. You can either remove them or keep them depending on your preferences.
 
 # Kits vs. Presets
 
@@ -60,7 +60,7 @@ There you should find a `settings.json` file, with the following content:
 
 ## Scan and edit kits
 
-If you haven't selected any kit yet, we can now let **CMake Tools** scan for possible kits on our machine or add kits manually.
+If you haven't selected any kit yet, you can now let **CMake Tools** scan for possible kits on your machine or add kits manually.
 In order to do this,
 
 - Run `>CMake: Scan for Kits`
@@ -75,25 +75,27 @@ In addition, it can also set environment variable, specify a toolchain file or r
 
 If your file is missing a kit, you can add it manually.
 
-## Select a kit + variant and configure
+## Select a kit + variant and configure the project
 
 Once you are satisfied with the available kits, you can select a kit and a variant:
 
 - Run `>CMake: Select a Kit` and choose the kit you like
 - Run `>CMake: Select a Variant` and choose the build type you like
 
-This should run CMake and configure your project. It also creates the build directory in our workspace:
+This should run CMake and configure your project. It also creates a build directory in the workspace folder:
 
 <img width="1623" alt="cmake_tools_configure" src="https://github.com/user-attachments/assets/f6783940-0930-4726-9cce-d3e15ccd2699" />
 
+We chose the kit `Clang 19` and the `Release` build type.
+
 ## Build
 
-To build the library, unit tests and examples, simply
+To build the library, the unit tests and the examples, simply
 
 - Run `>CMake: Build`
 
 On macOS with homebrew's _llvm_ (v19.1.2), this gives an error on the author's machine because by default it links to the standard library provided by Apple.
-To fix this, we can tell _clang++_ to link to llvm's `libc++` instead by updating the project specific settings to
+To fix this, we can tell _clang++_ to link to llvm's `libc++` instead by updating the settings file `.vscode/settings.json` to
 ```JSON
 {
     "cmake.sourceDirectory": "/Users/thahn/test/moderncpp_vscode/moderncpp_vscode.src",
@@ -103,7 +105,7 @@ To fix this, we can tell _clang++_ to link to llvm's `libc++` instead by updatin
 }
 ```
 
-Then we clean the cache, reconfigure and make a clean rebuild:
+Then we clean the cache, reconfigure the project and perform a clean rebuild:
 
 - Run `>CMake: Delete Cache and Reconfigure`
 - Run `>CMake: Clean Rebuild`
