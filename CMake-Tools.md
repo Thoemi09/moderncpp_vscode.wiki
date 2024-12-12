@@ -17,12 +17,12 @@ To scroll through them, you can
 - Go to the `Extensions` menu
 - Go to `CMake Tools`
 
-You can also copy simply copy the section `// cmake settings` from the [user_settings.json](https://github.com/Thoemi09/moderncpp_vscode/blob/main/vscode/user_settings.json) file to your own user settings.
+You can also simply copy the section `// cmake settings` from the [user_settings.json](https://github.com/Thoemi09/moderncpp_vscode/blob/main/vscode/user_settings.json) file to your own user settings.
 Remember to adjust any paths for your specific machine.
 
 <img width="1623" alt="cmake_tools_settings" src="https://github.com/user-attachments/assets/816ffb76-2634-40f7-b2c7-11751897bfce" />
 
-Let us take a closer look at the most useful ones:
+Let's take a closer look at the most useful settings:
 
 - `"cmake.buildDirectory": "${workspaceFolder}/build.${buildKitVendor}-${buildKitVersion}-${buildType}"`: Specifies the build directory. 
 In our case, it will be created in the workspace folder `moderncpp_vscode`.
