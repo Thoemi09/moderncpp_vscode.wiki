@@ -11,13 +11,13 @@ see what each extension that we add brings to the table.
 - Open the command palette (`Cmd+Shift+P`)
 - Run the command `>Extensions: Disable All Installed Extensions`
 
-After disabling the extensions, your sidebar should look something like this:
+After disabling the extensions, out sidebar should look something like this:
 
 <img width="200" alt="disabled_extensions" src="https://github.com/user-attachments/assets/23ee84d1-4620-4630-a850-85952958c54b">
 
 # VS Code user settings
 
-If you go to your user settings in VS Code (`>Preferences: Open User Settings (JSON)`), you should see something like
+If we go to our user settings in VS Code (`>Preferences: Open User Settings (JSON)`), we should see something like
 
 <img width="1624" alt="greyed_out_settings" src="https://github.com/user-attachments/assets/8b1fe4de-79e5-4d15-b348-8eeaeac6ba09" />
 
