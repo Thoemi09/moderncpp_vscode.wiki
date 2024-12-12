@@ -9,7 +9,7 @@ Their main task is to perform static code analysis:
 - enforce good coding practices
 - and more.  
 
-There are two widely used C++ language servers in VS Code
+There are two widely used C++ language servers for VS Code:
 
 - Microsoft's C/C++ extension and
 - **clangd**.
@@ -60,7 +60,7 @@ You should see something like
 
 <img width="1623" alt="clangd_hover" src="https://github.com/user-attachments/assets/30daaf9d-0b23-4999-b306-5d5e21d92902" />
 
-**clangd** provides information on symbols when you hover over them. This can especially be useful if you are not sure of what type a certain variable is.
+**clangd** provides information on symbols when you hover over them. This can especially be helpful if you are not sure of what type a certain variable is.
 
 ## Go To Definition
 
@@ -75,7 +75,7 @@ This will bring you to the source code line, where `nda::matrix` is defined:
 
 <img width="1623" alt="clangd_go_to_def" src="https://github.com/user-attachments/assets/c4a55588-9b16-4027-aa94-9eaf5c322b13" />
 
-As you can see, **clangd** is even aware of the content of external libraries as long as they are properly linked and included in the project (in this case, we simply used `target_link_libraries` in the `./src/CMakeLists.txt` file).
+As you can see, **clangd** is even aware of the contents of external libraries as long as they are properly linked and included in the project (for our toy repository, it is enough to use `target_link_libraries` in the `./src/CMakeLists.txt` file).
 
 ## Rename Symbol
 
