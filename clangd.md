@@ -2,12 +2,12 @@ Language servers provide language-specific smarts and communicate them to client
 
 Their main task is to perform static code analysis:
 
-- highlight semantic and stylistic problems in out code
+- highlight semantic and stylistic problems in our code
 - help with refactoring, renaming symbols
 - help with formatting
 - code completion
 - enforce good coding practices
-- and many more.  
+- and more.  
 
 There are two widely used C++ language servers in VS Code
 
