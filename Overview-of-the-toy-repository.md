@@ -1,7 +1,6 @@
 In the rest of this tutorial, we work with the toy repository [moderncpp_vscode](https://github.com/Thoemi09/moderncpp_vscode).
-Although it should be straightforward to adjust it to any other CMake based C++ project.
 
-# Set up toy repository
+# Set up the repo
 
 We first create our workspace folder `moderncpp_vscode` and then clone the GitHub repo into the source folder `moderncpp_vscode.src`:
 
@@ -10,7 +9,7 @@ mkdir moderncpp_vscode && cd moderncpp_vscode
 git clone https://github.com/Thoemi09/moderncpp_vscode.git moderncpp_vscode.src
 ```
 
-Now you can open the workspace folder in VS Code by using `>File: Open Folder...` and selecting the folder `moderncpp_vscode` which
+Then we open the workspace folder in VS Code by using `>File: Open Folder...` and selecting the folder `moderncpp_vscode` which
 we created above:
 
 <img width="1623" alt="workspace" src="https://github.com/user-attachments/assets/d79266eb-17ca-4371-818e-4847d9aeb154" />
@@ -31,16 +30,18 @@ Although it is kept very simple, it has a more or less standard project structur
 
 The other files `./.clang-format` and `./.clang-tidy` will be explained along the way.
 
-The `./vscode` folder contains all VS Code specific files used in this tutorial.
+The `./vscode` folder contain VS Code specific files used in this tutorial.
 
 # Syntax highlighting
 
-If you open the file `./src/linalg.cpp`, you can see that VS Code supports basic syntax highlighting for C++:
+If we open the file `./src/linalg.cpp`, we can see that VS Code supports basic syntax highlighting for C++:
 
 <img width="1623" alt="syntax_highlighting" src="https://github.com/user-attachments/assets/fa66d7de-d70a-4d5d-a5dc-bec931ec1b57" />
 
 This is not the case for CMake files:
 
 <img width="1623" alt="cmakelists_syntax_hl" src="https://github.com/user-attachments/assets/068e981e-8825-41b1-b4c1-6410c3ba7306" />
+
+In the bottom right corner, it says `Plain Text`. That means VS Code treats the file as a plain text file.
 
 To fix this problem, we will install (enable) our first extension: [CMake](https://github.com/Thoemi09/moderncpp_vscode/wiki/CMake)
