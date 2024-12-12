@@ -23,7 +23,7 @@ If you go to your user settings in VS Code (`>Preferences: Open User Settings (J
 
 The greyed out sections belong to the disabled extensions.
  
-The non-greyed out settings are your basic VS Code settings. They determine how the editor looks and behaves, what files/folder to
+The non-greyed out settings are your basic VS Code settings. They determine how the editor looks and behaves, what files/folders to
 include in searches, and so on. 
 
 For the rest of this tutorial, those basic settings should not matter. You can keep yours as they are or change them along the way.
