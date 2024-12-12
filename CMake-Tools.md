@@ -50,7 +50,7 @@ To get started with **CMake Tools**, we have to tell it where the source directo
   - ask you to choose a kit and then ask for a source directory or
   - ask for a source directory right away.
 - Select any kit you like for now (if you are asked to choose one).
-- Specify the following source directory: `${workspaceFolder}/moderncpp_vscode.src`
+- Specify the source directory by selecting the toplevel `${workspaceFolder}/moderncpp_vscode.src/CMakeLists.txt` file.
 
 This will create a `.vscode` directory in our workspace.
 Here we can put project specific VS Code settings.
@@ -88,7 +88,7 @@ This should run CMake and configure your project. It also creates a build direct
 
 We chose the kit `Clang 19` and the `Release` build type.
 
-## Build
+## Build the project
 
 To build the library, the unit tests and the examples, simply
 
