@@ -52,9 +52,10 @@ To get started with **CMake Tools**, we have to tell it where the source directo
 - Select any kit you like for now (if you are asked to choose one).
 - Specify the source directory by selecting the toplevel `${workspaceFolder}/moderncpp_vscode.src/CMakeLists.txt` file.
 
-This will create a `.vscode` directory in our workspace.
-Here we can put project specific VS Code settings.
-There you should find a `settings.json` file, with the following content:
+This will create a `.vscode` directory in your workspace.
+Here you can put project specific VS Code files.
+
+**CMake Tools** should have already written a `settings.json` file with the following content:
 
 <img width="1623" alt="workspace_cmake_tools_settings" src="https://github.com/user-attachments/assets/52ac885e-ffd0-4b34-9c34-08daa3314fc9" />
 
@@ -71,7 +72,7 @@ This should open the file `cmake-tools-kits.json` and display all the kits that 
 <img width="1623" alt="user_local_kits" src="https://github.com/user-attachments/assets/70337bc4-6e4f-4459-a45a-d7a895f7751b" />
 
 As you can see, a kit has a name and defines a set of compilers.
-In addition, it can also set environment variable, specify a toolchain file or run a script.
+In addition, it can also set environment variables, specify a toolchain file or run a script.
 
 If your file is missing a kit, you can add it manually.
 
