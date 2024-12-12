@@ -34,7 +34,7 @@ The `./vscode` folder contain VS Code specific files used in this tutorial.
 
 # Syntax highlighting
 
-If we open the file `./src/linalg.cpp`, we can see that VS Code supports basic syntax highlighting for C++:
+If you open the file `./src/linalg.cpp`, you should see that VS Code supports basic syntax highlighting for C++:
 
 <img width="1623" alt="syntax_highlighting" src="https://github.com/user-attachments/assets/fa66d7de-d70a-4d5d-a5dc-bec931ec1b57" />
 
