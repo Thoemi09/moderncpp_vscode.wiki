@@ -5,9 +5,9 @@ It provides basic syntax highlighting for CMake files, code completion, etc.
 
 To install/enable it,
 
-- go to `Extensions` in the activity bar,
-- search for `CMake` and
-- install/enable it (see below).
+- Go to `Extensions` in the activity bar
+- Search for `CMake`
+- Install/enable it (see below)
 
 <img width="1623" alt="cmake_ext" src="https://github.com/user-attachments/assets/be00a2ae-c292-4ee7-be23-82d68a18464c" />
 
