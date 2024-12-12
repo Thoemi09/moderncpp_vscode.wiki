@@ -30,7 +30,7 @@ Although it is kept very simple, it has a more or less standard project structur
 
 The other files `./.clang-format` and `./.clang-tidy` will be explained along the way.
 
-The `./vscode` folder contain VS Code specific files used in this tutorial.
+The `./vscode` folder contains VS Code specific files used in this tutorial.
 
 # Syntax highlighting
 
