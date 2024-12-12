@@ -121,6 +121,8 @@ int main() {
 }
 ```
 
+- Run `>CMake: Build` again
+
 Now everything should compile and you can run tests and examples just like you would locally.
 
 ## clangd
