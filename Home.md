@@ -13,6 +13,6 @@ It might need to be adjusted for other machines.
 - [Overview of the toy repository](https://github.com/Thoemi09/moderncpp_vscode/wiki/Overview-of-the-toy-repository)
 - [CMake Tools](https://github.com/Thoemi09/moderncpp_vscode/wiki/CMake-Tools)
 - [clangd](https://github.com/Thoemi09/moderncpp_vscode/wiki/clangd)
-- [CodeLLDB](https://github.com/Thoemi09/moderncpp_vscode/wiki/CodeLLDB)
+- [Debugging](https://github.com/Thoemi09/moderncpp_vscode/wiki/Debugging)
 - [Remote - SSH](https://github.com/Thoemi09/moderncpp_vscode/wiki/Remote-SSH)
 - [Dev Containers](https://github.com/Thoemi09/moderncpp_vscode/wiki/Dev-Containers)
