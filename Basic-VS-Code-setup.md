@@ -8,8 +8,6 @@ The rest of the tutorial uses an empty profile.
 
 # Use an empty profile
 
-## Create profile
-
 We will start by creating an empty profile.
 This way we make sure that we are all on the same page and that no existing extensions or custom settings interfere with our changes.
 
@@ -20,8 +18,6 @@ This way we make sure that we are all on the same page and that no existing exte
 
 <img alt="new_profile" src="https://github.com/user-attachments/assets/a58a2238-2822-42e0-a801-802204346018" />
 
-## Switch profile
-
 To switch to the new profile,
 
 - Open the command palette (`Cmd+Shift+P`)
@@ -29,8 +25,6 @@ To switch to the new profile,
 - Select the profile name you chose in the previous step, e.g. `moderncpp_vscode`
 
 <img width="621" height="144" alt="select_profile" src="https://github.com/user-attachments/assets/19666926-2f10-42e5-8459-4aa9f50169f5" />
-
-## VS Code user settings and Extensions
 
 If you now click the Extensions icon in the Activity bar (the 4 squares) and go to your user settings in VS Code (`>Preferences: Open User Settings (JSON)`), you should see something like
 
@@ -47,8 +41,6 @@ again at any time).
 
 - Open the command palette (`Cmd+Shift+P`)
 - Run the command `>Extensions: Disable All Installed Extensions`
-
-## VS Code user settings and Extensions
 
 If you now click the Extensions icon in the Activity bar (the 4 squares) and go to your user settings in VS Code (`>Preferences: Open User Settings (JSON)`), you should see something like
 
