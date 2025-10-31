@@ -14,7 +14,20 @@ we created above:
 
 <img width="1623" alt="workspace" src="https://github.com/user-attachments/assets/d79266eb-17ca-4371-818e-4847d9aeb154" />
 
-> **Note**: Our workspace folder (opened in VS Code) is not the same as the source folder.
+> **Note**: Our workspace folder (opened in VS Code) is not the same as the source folder:
+> ```
+> moderncpp_vscode$ tree -d .
+> .
+> └── moderncpp_vscode.src
+>     ├── deps
+>     ├── examples
+>     ├── include
+>     │   └── linalg
+>     ├── src
+>     ├── tests
+>     └── vscode
+
+9 directories
 
 # Overview of the repo
 
@@ -44,4 +57,4 @@ This is not the case for CMake files:
 
 In the bottom right corner, it says `Plain Text`. That means VS Code treats the file as a plain text file.
 
-To fix this problem, we will install (enable) our first extension: [CMake](https://github.com/Thoemi09/moderncpp_vscode/wiki/CMake)
+To fix this problem, we will install (enable) our first extension: [CMake Tools](https://github.com/Thoemi09/moderncpp_vscode/wiki/CMake-Tools)
