@@ -20,7 +20,7 @@ We will focus only on **clangd** in the following.
 
 To install/enable the extension, follow the same steps as in the previous sections.
 
-<img width="955" alt="clangd_ext" src="https://github.com/user-attachments/assets/268337d8-d992-46dd-96a9-57f322b8523e" />
+<img alt="clangd_installed" src="https://github.com/user-attachments/assets/657c1896-f751-4629-889d-75cb6424a86e" />
 
 # Settings
 
@@ -32,7 +32,7 @@ The only settings the author uses are
 "clangd.path": "/opt/homebrew/opt/llvm/bin/clangd",
 "clangd.arguments": [
     "--header-insertion=never"
-],
+]
 ```
 
 The first one is important. 
@@ -49,7 +49,7 @@ further work.
 
 > **Note**: Here the **CMake Tools** setting `"cmake.copyCompileCommands": "${sourceDirectory}/compile_commands.json"` becomes important!
 
-<img width="1579" alt="compilation_database" src="https://github.com/user-attachments/assets/492d6b15-0607-40ab-8e9d-a87d2c0ce650" />
+<img alt="clangd_compile_commands" src="https://github.com/user-attachments/assets/8b9b2aac-ed59-4b49-9ba3-406aaa9245fe" />
 
 # Some useful features
 
@@ -58,7 +58,7 @@ further work.
 To check that **clangd** is working as expected, you can go to the source code `./src/linalg.cpp` and hover over the symbol `nda::matrix`.
 You should see something like
 
-<img width="1623" alt="clangd_hover" src="https://github.com/user-attachments/assets/30daaf9d-0b23-4999-b306-5d5e21d92902" />
+<img alt="clangd_hover" src="https://github.com/user-attachments/assets/02514e06-76af-430e-8b3c-21649b1a3ee6" />
 
 **clangd** provides information on symbols when you hover over them. This can especially be helpful if you are not sure of what type a certain variable is.
 
@@ -73,7 +73,7 @@ To test it out,
 
 This will bring you to the source code line, where `nda::matrix` is defined:
 
-<img width="1623" alt="clangd_go_to_def" src="https://github.com/user-attachments/assets/c4a55588-9b16-4027-aa94-9eaf5c322b13" />
+<img alt="clangd_go_to_def" src="https://github.com/user-attachments/assets/9479ebbb-3bae-4822-9815-2432ca5ca45e" />
 
 As you can see, **clangd** is even aware of the contents of external libraries as long as they are properly linked and included in the project (for our toy repository, it is enough to use `target_link_libraries` in the `./src/CMakeLists.txt` file).
 
@@ -90,7 +90,7 @@ Suppose we want to rename the library function `print_lib_info` to `print_info`:
 The _Refactor Preview_ lists all the changes it will make.
 If we click on one of them, it will show us a `diff`:
 
-<img width="1623" alt="clangd_refactor_preview" src="https://github.com/user-attachments/assets/042458eb-2378-4db3-af22-5a3651266c83" />
+<img alt="clangd_rename_preview" src="https://github.com/user-attachments/assets/6c80d409-3172-4720-9632-037787c32262" />
 
 For educational purposes, let's uncheck the first box (`ex1.cpp`) and click `Apply`.
 
@@ -98,7 +98,7 @@ For educational purposes, let's uncheck the first box (`ex1.cpp`) and click `App
 The file `./examples/ex1.cpp` is marked in red and opening it shows red error wiggles underneath the `print_lib_info()` call.
 To get more information, hover over it:
 
-<img width="1623" alt="clangd_error_wiggles" src="https://github.com/user-attachments/assets/051f1f32-29d9-464a-9479-ab7e05b8de88" />
+<img alt="clangd_rename_error" src="https://github.com/user-attachments/assets/428e9f8e-35a8-47a6-a7a9-94109064ef11" />
 
 It tells us that `print_lib_info` does not exist and it even suggests the correct fix for this problem.
 You can either manually type the correct function call or apply the suggested `Quick Fix` from the pop up window.
@@ -111,12 +111,11 @@ The rules are specified in the `./.clang-format` file in the source directory.
 To format a file, simply right click anywhere in the file and select _Format Document_. For example
 
 - Before formatting:
-
-<img width="1623" alt="clangd_before_format" src="https://github.com/user-attachments/assets/0620bb54-82bc-4a2c-b01b-64e7baf8e20c" />
+<img alt="clangd_before_format" src="https://github.com/user-attachments/assets/b67fc3e0-8774-4992-b999-067fe6476637" />
 
 - After formatting:
 
-<img width="1623" alt="clangd_after_format" src="https://github.com/user-attachments/assets/21928ded-fe24-4f74-8f2d-7077e061a90f" />
+<img alt="clangd_after_format" src="https://github.com/user-attachments/assets/4bf83d13-b9be-4d15-8a20-ba2d5ba6246c" />
 
 ## clang-tidy
 
@@ -125,4 +124,4 @@ The checks that _clang-tidy_ performs are specified in the `./.clang-tidy` file 
 
 For example, declaring a C-style array will result in the following warning:
 
-<img width="1623" alt="clangd_tidy" src="https://github.com/user-attachments/assets/b10ed6f3-f6c0-47d3-bfbb-63191064f9a1" />
+<img alt="clangd_clang_tidy" src="https://github.com/user-attachments/assets/b9c48f10-965a-42cb-ac06-aad567fb25dc" />
