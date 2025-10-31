@@ -11,7 +11,6 @@ It might need to be adjusted for other machines.
 
 - [Basic VS Code setup](https://github.com/Thoemi09/moderncpp_vscode/wiki/Basic-VS-Code-setup)
 - [Overview of the toy repository](https://github.com/Thoemi09/moderncpp_vscode/wiki/Overview-of-the-toy-repository)
-- [CMake](https://github.com/Thoemi09/moderncpp_vscode/wiki/CMake)
 - [CMake Tools](https://github.com/Thoemi09/moderncpp_vscode/wiki/CMake-Tools)
 - [clangd](https://github.com/Thoemi09/moderncpp_vscode/wiki/clangd)
 - [CodeLLDB](https://github.com/Thoemi09/moderncpp_vscode/wiki/CodeLLDB)
