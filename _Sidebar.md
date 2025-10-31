@@ -3,6 +3,6 @@
 3. [Overview of the toy repository](https://github.com/Thoemi09/moderncpp_vscode/wiki/Overview-of-the-toy-repository)
 4. [CMake Tools](https://github.com/Thoemi09/moderncpp_vscode/wiki/CMake-Tools)
 5. [clangd](https://github.com/Thoemi09/moderncpp_vscode/wiki/clangd)
-6. [CodeLLDB](https://github.com/Thoemi09/moderncpp_vscode/wiki/CodeLLDB)
+6. [Debugging](https://github.com/Thoemi09/moderncpp_vscode/wiki/Debugging)
 7. [Remote - SSH](https://github.com/Thoemi09/moderncpp_vscode/wiki/Remote-SSH)
 8. [Dev Containers](https://github.com/Thoemi09/moderncpp_vscode/wiki/Dev-Containers)
