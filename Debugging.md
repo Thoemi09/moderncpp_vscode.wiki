@@ -1,7 +1,7 @@
 In the following, we describe two different ways how we can debug our code directly in VS Code:
 
 - Using the **CodeLLDB** extension together with the _lldb_ debugger
-- Using **Microsoft's C/C++ extension**
+- Using **CMake Tools** + **Microsoft's C/C++ extension**
 
 The author suggests to use the latter because of its simplicity.
 
@@ -13,6 +13,19 @@ Before using a debugger, it is probably a good idea to compile our code in debug
 - Run `>Cmake: Build`
 
 This creates a (new) build directory (`build.Clang-21.1.2-Debug` in our case).
+
+# Set a breakpoint
+
+We want to debug `./examples/ex2.cpp`.
+
+To set a breakpoint,
+
+- Open the source file `./examples/ex2.cpp`
+- Click next to the line number 9
+
+<img alt="codelldb_breakpoint" src="https://github.com/user-attachments/assets/fbc0e224-00d3-4175-a7d1-44590a4b8f1d" />
+
+The red dot indicates that a breakpoint has been set on this specific line.
 
 # CodeLLDB
 
@@ -43,18 +56,7 @@ Apply the following changes:
 
 <img width="704" height="362" alt="codelldb_launch_json1" src="https://github.com/user-attachments/assets/f93d31d4-58c0-41f6-a3d5-1927bceaa026" />
 
-## Set a breakpoint
-
-To set a breakpoint,
-
-- Open the source file `./examples/ex2.cpp`
-- Click next to the line number 9
-
-<img alt="codelldb_breakpoint" src="https://github.com/user-attachments/assets/fbc0e224-00d3-4175-a7d1-44590a4b8f1d" />
-
-The red dot indicates that a breakpoint has been set on this specific line.
-
-## Start the debugger
+## Run the debugger
 
 - Click on `Run and Debug` in the activity bar
 - Click the green play icon next to `Debug ex2`
@@ -72,7 +74,42 @@ If we want to debug a different executable or run the same executable with diffe
 
 <img width="704" height="505" alt="codelldb_launch_json2" src="https://github.com/user-attachments/assets/e54a0d08-a00f-4899-8a3a-00960f87cf9d" />
 
-And select the configuration from the drop down menu next to the green play icon in the `Run and Debug` window:
+Then we select the appropriate configuration from the drop down menu next to the green play icon in the `Run and Debug` window:
 
 <img width="317" alt="codelldb_debug_ex3" src="https://github.com/user-attachments/assets/cb4a0fb4-909c-4f80-ba87-edf46bd2e11b" />
 
+# CMake Tools + Microsoft's C/C++ extension
+
+Combining **CMake Tools** with the debugging features from **Microsoft's C/C++ extension** makes it super easy to start a debugging session.
+
+However, we want to note that other approaches, e.g. using a `launch.json` file, can be more flexible and powerful.
+
+## Install the extension
+
+To install/enable the extension, follow the same steps as in the previous sections.
+<img alt="cpp_extension" src="https://github.com/user-attachments/assets/4844335b-8744-4a0f-b775-f54bb7f9caf5" />
+
+## Settings
+
+In the bottom right corner in the screenshot above, VS Code already warns us that we have both **clangd** and **Microsoft's C/C++ extension** installed. Their language server features don't work well together.
+
+Since we only want the debugging features from the **Microsoft's C/C++ extension**, we will disable its _Intellisense_ as suggested by VS Code.
+
+We can do this by either clicking `Disable Intellisense` in the pop-up window or by updating the user settings JSON file:
+
+<img width="906" height="174" alt="cpp_settings" src="https://github.com/user-attachments/assets/ec659e47-03eb-4c5a-b894-1a93def85242" />
+
+## Run the debugger
+
+- Run `>CMake: Select Launch/Debug Target`
+- Select `ex2`
+- Run `>CMake: Debug`
+- Start debugging
+
+We can now examine variables, step into functions, etc.
+
+It is also possible to use the usual commands in the _Debug Console_:
+
+<img alt="cpp_debug" src="https://github.com/user-attachments/assets/6abdc65c-1292-4544-b6a8-1573135feb02" />
+
+To change executable, we simply run `>CMake: Select Launch/Debug Target` again and select a different target.
