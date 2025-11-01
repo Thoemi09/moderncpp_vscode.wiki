@@ -97,7 +97,7 @@ Since we only want the debugging features from the **Microsoft's C/C++ extension
 
 We can do this by either clicking `Disable Intellisense` in the pop-up window or by updating the user settings JSON file:
 
-<img width="906" height="174" alt="cpp_settings" src="https://github.com/user-attachments/assets/ec659e47-03eb-4c5a-b894-1a93def85242" />
+<img width="896" height="249" alt="cpp_settings" src="https://github.com/user-attachments/assets/b0a0e248-b775-43f4-aa29-4fdc0a6cc55b" />
 
 ## Run the debugger
 
