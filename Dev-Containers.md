@@ -5,11 +5,9 @@ The source code can either be mounted into the container from the local filesyst
 
 To install/enable the extension, follow the same steps as in the previous sections.
 
-<img width="965" alt="devcont_ext" src="https://github.com/user-attachments/assets/24a3ebde-afcc-4a6e-9721-09efda64defd" />
-
 We also install the **Docker** extension (although it is not strictly necessary).
 
-<img width="965" alt="docker_ext" src="https://github.com/user-attachments/assets/82d9197f-c6a2-4864-89e1-108617abab18" />
+<img alt="devcont_extensions" src="https://github.com/user-attachments/assets/01015bca-f9a2-41a1-a9b8-5b3ac1d2c078" />
 
 # Get started
 
@@ -51,6 +49,8 @@ mkdir .devcontainer
 cp moderncpp_vscode.src/vscode/devcontainer.json .devcontainer/
 ```
 
+<img alt="devcont_json" src="https://github.com/user-attachments/assets/fcd454f8-02d4-4241-8514-6aa272b0cc31" />
+
 You should not have to adjust any settings there.
 
 Let's take a look at the most important ones:
@@ -58,8 +58,8 @@ Let's take a look at the most important ones:
 - `"image": "moderncpp:vscode"`: The container image. We use the one that we have built in the previous step.
 - `"customizations": { "vscode": { "extensions": [ ... ] } }`: The VS Code extensions that we want to use in the container.
 - `"customizations": { "vscode": { "settings": { ... } } }`: The VS Code settings for the container. We can mostly use the local user settings except for some adjustments to path variables.
-- `"workspaceMount": "source=${localWorkspaceFolder},target=/home/thahn/moderncpp_vscode,type=bind"`: Specifies that we want to mount our local workspace folder in the container at `/home/thahn/moderncpp_vscode`. Since we mount the workspace, any changes we make to our workspace in the container will also apply to our local workspace.
-- `"workspaceFolder": "/home/thahn/moderncpp_vscode"`: Workspace folder that should open when connecting to the container.
+- `"workspaceMount": "source=${localWorkspaceFolder},target=/home/moderncpp/moderncpp_vscode,type=bind"`: Specifies that we want to mount our local workspace folder in the container at `/home/moderncpp/moderncpp_vscode`. Since we mount the workspace, any changes we make to our workspace in the container will also apply to our local workspace.
+- `"workspaceFolder": "/home/moderncpp/moderncpp_vscode"`: Workspace folder that should open when connecting to the container.
 
 ## Open the folder in the container
 
@@ -70,7 +70,7 @@ Now we are ready to start our development container.
 
 If successful, you should see something like
 
-<img width="1512" alt="devcont_status_bar" src="https://github.com/user-attachments/assets/1e5139a9-8f48-4226-98a1-fd36f81cd07a" />
+<img width="499" height="121" alt="devcont_running" src="https://github.com/user-attachments/assets/f6aedac8-ae9e-4712-ae71-beaa4d1115a1" />
 
 in the bottom left corner.
 
@@ -86,22 +86,19 @@ To install/enable/disable extensions in the container,
 
 - Go to `Extensions` in the activity bar
 
+<img alt="devcont_extension_bar" src="https://github.com/user-attachments/assets/ad468394-fdfd-4e7f-a821-f6e2aed5d979" />
+
 ## Configure CMake
 
 Before running CMake, we have to comment out our project settings in `.vscode/settings.json` since they are only valid for the local machine:
 
-<img width="1624" alt="devcont_project_settings" src="https://github.com/user-attachments/assets/fbb16480-6289-4f8f-91e8-58701befadd3" />
+<img alt="devcont_project_settings" src="https://github.com/user-attachments/assets/7c40ff84-2a24-4368-a233-0daf42db4bfd" />
 
-Then we can follow the same steps as in [CMake Tools](https://github.com/Thoemi09/moderncpp_vscode/wiki/CMake-Tools#get-started):
+Then we can follow the same steps as in [CMake Tools](https://github.com/Thoemi09/moderncpp_vscode/wiki/CMake-Tools#getting-started).
 
-- Run `>CMake: Configure`
-  - Choose a kit (_Clang 18.1.3_ in our case)
-  - Select the toplevel `CMakeLists.txt` file: `${workspaceFolder}/moderncpp_vscode.src/CMakeLists.txt`
-- Run `>CMake: Select a Variant` if you want to use a different variant
+**CMake Tools** should now configure your project and create a new build directory (`./build.Clang-18.1.3-Debug` in our case):
 
-**CMake Tools** should now configure your project and create a new build directory (`./build.devcont.Clang-18.1.3-Debug` in our case):
-
-<img width="1580" alt="devcont_cmake_config" src="https://github.com/user-attachments/assets/c664efa3-4827-4fae-937f-087dad717885" />
+<img alt="devcont_configure" src="https://github.com/user-attachments/assets/05d82457-1118-4f78-aa6b-63d4e91d5998" />
 
 ## Build and Run
 
@@ -123,7 +120,9 @@ int main() {
 
 - Run `>CMake: Build` again
 
-Now everything should compile and you can run tests and examples just like you would locally.
+Now everything should compile and you can run tests and examples just like you would locally:
+
+<img alt="devcont_run_tests" src="https://github.com/user-attachments/assets/168b687c-8ade-4c46-a5a9-41a007f5a56b" />
 
 ## clangd
 
@@ -131,29 +130,29 @@ To check that **clangd** works as expected, we open again `./src/linalg.cpp` and
 
 **clangd** should give us some information on the matrix type:
 
-<img width="1624" alt="devcont_clangd" src="https://github.com/user-attachments/assets/a0914267-50e8-4ad9-960a-1698af20c5b0" />
+<img alt="devcont_clangd" src="https://github.com/user-attachments/assets/6372236a-6775-42a4-b4b5-b88a194ba151" />
 
-## CodeLLDB and Debugging
+## Debugging
 
-To debug our code in the container, we just have to add a new configuration to the `launch.json` file in the `.vscode` folder:
+### CodeLLDB
 
-```JSON
-{
-    "type": "lldb",
-    "request": "launch",
-    "name": "Debug ex2 devcont",
-    "program": "${workspaceFolder}/build.devcont.Clang-18.1.3-Debug/examples/ex2",
-    "args": [],
-    "cwd": "${workspaceFolder}/build.devcont.Clang-18.1.3-Debug/examples"
-}
-```
-<img width="1624" alt="devcont_launch_json" src="https://github.com/user-attachments/assets/c311df2d-b25f-4e1e-85a2-368168c2a80a" />
+To debug our code in the container with **CodeLLDB**, we just have to add a new configuration to the `launch.json` file in the `.vscode` folder:
 
-Then we can follow the steps described in the [Run the debugger](https://github.com/Thoemi09/moderncpp_vscode/wiki/CodeLLDB#run-the-debugger) section:
+<img alt="devcont_launch_json" src="https://github.com/user-attachments/assets/7d179330-1bca-45bf-aaa4-496439b69dfa" />
 
-<img width="1624" alt="devcont_debug" src="https://github.com/user-attachments/assets/fe002f79-9033-4dd0-a555-99416c3354dd" />
+Then we can follow the steps described in the [Run the debugger](https://github.com/Thoemi09/moderncpp_vscode/wiki/Debugging#run-the-debugger) section:
 
+- Click on `Run and Debug` in the activity bar
+- Click the green play icon next to `Debug ex2 devcont`
+- Start debugging
 
+<img alt="devcont_debug" src="https://github.com/user-attachments/assets/04238337-c64c-41d9-a855-5a0fab7188b6" />
+
+### CMake Tools + Microsoft's C/C++ extension
+
+On macOS, using **CMake Tools** in combination with **Microsoft's C/C++ extension** for debugging purposes seems to be not so straightforward (at least on the author's machine).
+
+This might be different on your machine and you can just try to follow the same steps as explained on the [debugging page](https://github.com/Thoemi09/moderncpp_vscode/wiki/Debugging#run-the-debugger-1).
 
 
 
