@@ -65,7 +65,7 @@ Let's take a look at the most important ones:
 
 Now we are ready to start our development container.
 
-- Open our local workspace folder `moderncpp_vscode` (if it is not opened already)
+- Open your local workspace folder `moderncpp_vscode` (if it is not opened already)
 - Run `>Dev Containers: Reopen in Container`
 
 If successful, you should see something like
