@@ -153,7 +153,7 @@ Then we can follow the steps described in the [Run the debugger](https://github.
 
 ### CMake Tools + Microsoft's C/C++ extension
 
-On macOS, using **CMake Tools** in combination with **Microsoft's C/C++ extension** for debugging purposes seems to be not so straightforward (at least on the author's machine).
+On macOS, using **CMake Tools** in combination with **Microsoft's C/C++ extension** in a container for debugging purposes seems to be not so straightforward (at least on the author's machine).
 
 This might be different on your machine and you can just try to follow the same steps as explained on the [debugging page](https://github.com/Thoemi09/moderncpp_vscode/wiki/Debugging#run-the-debugger-1).
 
