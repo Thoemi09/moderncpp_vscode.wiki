@@ -100,6 +100,9 @@ Then we can follow the same steps as in [CMake Tools](https://github.com/Thoemi0
 
 <img alt="devcont_configure" src="https://github.com/user-attachments/assets/05d82457-1118-4f78-aa6b-63d4e91d5998" />
 
+> **Note**: This is where using presets instead of kits would be an advantage.
+> One could simply define different presets for the local and container setup.
+
 ## Build and Run
 
 - Run `>CMake: Build`
